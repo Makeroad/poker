@@ -14,7 +14,7 @@ const HAND_NAMES = [
   'Straight Flush','Royal Flush'
 ];
 
-const BOT_NAMES = ['Alice','Bob','Carol','Dave','Eve','Frank','Grace'];
+const BOT_NAMES = ['민준','서연','지호','유나','현우','지수','태양'];
 
 // ══════════════════════════════════════════════
 //  DECK UTILITIES
@@ -966,6 +966,14 @@ function bindGameEvents() {
     document.getElementById('gameover-overlay').classList.add('hidden');
     document.getElementById('game-screen').classList.add('hidden');
     document.getElementById('setup-screen').classList.remove('hidden');
+  });
+
+  document.getElementById('btn-guide').addEventListener('click', () => {
+    document.getElementById('hand-guide').classList.remove('hidden');
+  });
+
+  document.getElementById('btn-close-guide').addEventListener('click', () => {
+    document.getElementById('hand-guide').classList.add('hidden');
   });
 }
 

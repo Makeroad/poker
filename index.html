@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Texas Hold'em Poker</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -49,6 +49,9 @@
 
     <!-- 왼쪽: 게임 테이블 -->
     <div class="table-area">
+      <div class="top-bar">
+        <button id="btn-guide" class="btn btn-secondary btn-guide">족보 보기</button>
+      </div>
       <div class="poker-table">
 
         <!-- 팟 정보 -->
@@ -103,6 +106,26 @@
           <button id="btn-call"   class="btn btn-info">Call <span id="call-amount"></span></button>
           <button id="btn-raise"  class="btn btn-warning">Raise</button>
           <button id="btn-allin"  class="btn btn-primary">All-in</button>
+        </div>
+      </div>
+
+      <!-- 족보 패널 (토글) -->
+      <div id="hand-guide" class="hand-guide hidden">
+        <div class="hand-guide-inner">
+          <button id="btn-close-guide" class="guide-close">✕</button>
+          <h3>족보 순위</h3>
+          <table class="guide-table">
+            <tr><td class="rank-num">1</td><td class="rank-name">로얄 플러시</td><td class="rank-desc">A K Q J 10 동일 문양</td></tr>
+            <tr><td class="rank-num">2</td><td class="rank-name">스트레이트 플러시</td><td class="rank-desc">연속 5장 동일 문양</td></tr>
+            <tr><td class="rank-num">3</td><td class="rank-name">포 카드</td><td class="rank-desc">같은 숫자 4장</td></tr>
+            <tr><td class="rank-num">4</td><td class="rank-name">풀 하우스</td><td class="rank-desc">트리플 + 원 페어</td></tr>
+            <tr><td class="rank-num">5</td><td class="rank-name">플러시</td><td class="rank-desc">동일 문양 5장</td></tr>
+            <tr><td class="rank-num">6</td><td class="rank-name">스트레이트</td><td class="rank-desc">연속된 숫자 5장</td></tr>
+            <tr><td class="rank-num">7</td><td class="rank-name">트리플</td><td class="rank-desc">같은 숫자 3장</td></tr>
+            <tr><td class="rank-num">8</td><td class="rank-name">투 페어</td><td class="rank-desc">페어 2쌍</td></tr>
+            <tr><td class="rank-num">9</td><td class="rank-name">원 페어</td><td class="rank-desc">같은 숫자 2장</td></tr>
+            <tr><td class="rank-num">10</td><td class="rank-name">하이 카드</td><td class="rank-desc">가장 높은 카드 1장</td></tr>
+          </table>
         </div>
       </div>
 
