@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Texas Hold'em Poker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 설정 화면 -->
+<div id="setup-screen" class="screen">
+  <div class="setup-container">
+    <h1 class="game-title">♠ Texas Hold'em ♥</h1>
+    <div class="setup-form">
+      <div class="form-group">
+        <label>초기 칩</label>
+        <input type="number" id="cfg-chips" value="1000" min="100" max="100000" step="100">
+      </div>
+      <div class="form-group">
+        <label>봇 인원 <span id="cfg-bots-val">4</span>인</label>
+        <input type="range" id="cfg-bots" min="1" max="7" value="4">
+      </div>
+      <div class="form-group">
+        <label>스몰 블라인드</label>
+        <input type="number" id="cfg-sb" value="10" min="1" max="1000" step="1">
+      </div>
+      <div class="form-group">
+        <label>빅 블라인드</label>
+        <input type="number" id="cfg-bb" value="20" min="2" max="2000" step="2">
+      </div>
+      <div class="form-group">
+        <label>봇 난이도</label>
+        <select id="cfg-difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <button id="btn-start" class="btn btn-primary btn-large">게임 시작</button>
+      <button id="btn-reset-save" class="btn btn-secondary">저장 초기화</button>
+    </div>
+  </div>
+</div>
+
+<!-- 게임 화면 -->
+<div id="game-screen" class="screen hidden">
+  <div class="game-layout">
+
+    <!-- 왼쪽: 게임 테이블 -->
+    <div class="table-area">
+      <div class="poker-table">
+
+        <!-- 팟 정보 -->
+        <div class="pot-info">
+          <span class="pot-label">POT</span>
+          <span id="pot-amount" class="pot-amount">0</span>
+        </div>
+
+        <!-- 커뮤니티 카드 -->
+        <div id="community-cards" class="community-cards">
+          <div class="card-placeholder"></div>
+          <div class="card-placeholder"></div>
+          <div class="card-placeholder"></div>
+          <div class="card-placeholder"></div>
+          <div class="card-placeholder"></div>
+        </div>
+
+        <!-- 현재 베팅 정보 -->
+        <div class="bet-info">
+          <span>현재 베팅: <strong id="current-bet">0</strong></span>
+          <span id="round-label" class="round-label">PRE-FLOP</span>
+        </div>
+
+        <!-- 봇 자리 (최대 7개) -->
+        <div id="seats-container" class="seats-container">
+          <!-- JS로 동적 생성 -->
+        </div>
+
+        <!-- 플레이어 자리 -->
+        <div id="player-seat" class="seat player-seat">
+          <div class="seat-name">YOU</div>
+          <div id="player-cards" class="hole-cards"></div>
+          <div class="seat-chips">
+            <span class="chip-icon">🪙</span>
+            <span id="player-chips">1000</span>
+          </div>
+          <div id="player-action-badge" class="action-badge hidden"></div>
+          <div id="dealer-btn-player" class="dealer-btn hidden">D</div>
+        </div>
+
+      </div><!-- /poker-table -->
+
+      <!-- 액션 패널 -->
+      <div id="action-panel" class="action-panel hidden">
+        <div class="raise-control">
+          <label>Raise 금액: <strong id="raise-display">0</strong></label>
+          <input type="range" id="raise-slider" min="0" max="1000" value="0" step="1">
+        </div>
+        <div class="action-buttons">
+          <button id="btn-fold"   class="btn btn-danger">Fold</button>
+          <button id="btn-check"  class="btn btn-secondary">Check</button>
+          <button id="btn-call"   class="btn btn-info">Call <span id="call-amount"></span></button>
+          <button id="btn-raise"  class="btn btn-warning">Raise</button>
+          <button id="btn-allin"  class="btn btn-primary">All-in</button>
+        </div>
+      </div>
+
+      <!-- 게임 오버 오버레이 -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="overlay-content">
+          <h2 id="gameover-title">게임 오버</h2>
+          <p id="gameover-msg"></p>
+          <button id="btn-restart" class="btn btn-primary btn-large">다시 시작</button>
+        </div>
+      </div>
+
+      <!-- 라운드 결과 오버레이 -->
+      <div id="result-overlay" class="overlay hidden">
+        <div class="overlay-content result-content">
+          <h2>결과</h2>
+          <div id="result-details"></div>
+          <button id="btn-next-round" class="btn btn-primary">다음 라운드</button>
+        </div>
+      </div>
+
+    </div><!-- /table-area -->
+
+    <!-- 오른쪽: 로그 -->
+    <div class="log-area">
+      <div class="log-header">게임 로그</div>
+      <div id="game-log" class="game-log"></div>
+    </div>
+
+  </div><!-- /game-layout -->
+</div><!-- /game-screen -->
+
+<script src="game.js"></script>
+</body>
+</html>
